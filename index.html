@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>콜럼버스의 신항로 개척 — 아메리카 발견</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="app">
+    <!-- 제목 화면 -->
+    <section id="title-screen" class="screen active">
+      <div class="title-content">
+        <p class="era">1492년 · 대항해시대</p>
+        <h1>콜럼버스의 신항로 개척</h1>
+        <p class="subtitle">동쪽 India가 아니라, <strong>서쪽</strong>으로 항해하여<br>새로운 대륙을 발견하다</p>
+        <button id="start-btn" class="btn-start">항해 시작 ▶</button>
+      </div>
+      <div class="stars"></div>
+    </section>
+
+    <!-- 장면 1: 출항 -->
+    <section id="scene-departure" class="screen">
+      <div class="sky dawn"></div>
+      <div class="port">
+        <div class="port-buildings">
+          <div class="building b1"></div>
+          <div class="building b2"></div>
+          <div class="building b3"></div>
+          <div class="building b4"></div>
+        </div>
+        <div class="dock"></div>
+      </div>
+      <div class="ocean calm"></div>
+
+      <!-- 콜럼버스 -->
+      <div class="columbus" id="columbus">
+        <div class="columbus-body">
+          <div class="columbus-head">
+            <div class="columbus-hat"></div>
+            <div class="columbus-face"></div>
+          </div>
+          <div class="columbus-coat"></div>
+          <div class="columbus-legs">
+            <div class="leg left"></div>
+            <div class="leg right"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 산타마리아호 -->
+      <div class="ship" id="ship-departure">
+        <div class="ship-hull"></div>
+        <div class="ship-deck"></div>
+        <div class="mast m1"><div class="sail"></div></div>
+        <div class="mast m2"><div class="sail sail-small"></div></div>
+        <div class="flag">☠</div>
+      </div>
+
+      <div class="west-label departure-west" id="departure-west-label">
+        <span class="west-icon">🧭</span> 서쪽으로 출항!
+        <div class="west-arrow-big">→</div>
+      </div>
+
+      <div class="narration" id="narration-1">
+        <p class="narration-text">1492년 8월 3일, 스페인 팔로스 항구.</p>
+        <p class="narration-text">동쪽 India가 아니에요! 콜럼버스는 <strong>서쪽</strong>으로 출항합니다.</p>
+      </div>
+    </section>
+
+    <!-- 장면 2: 대서양 횡단 -->
+    <section id="scene-voyage" class="screen">
+      <div class="sky day"></div>
+
+      <!-- 방향 안내 배너 -->
+      <div class="direction-banner">
+        <div class="dir-point start-point">
+          <span class="point-dot red"></span>
+          <span>동쪽 · 스페인</span>
+        </div>
+        <div class="dir-track">
+          <div class="dir-line"></div>
+          <div class="dir-ship-icon" id="dir-ship-icon">⛵</div>
+          <div class="west-badge">서쪽 →</div>
+        </div>
+        <div class="dir-point end-point">
+          <span class="point-dot green"></span>
+          <span>서쪽 · 아메리카</span>
+        </div>
+      </div>
+
+      <!-- 항로 지도 -->
+      <div class="map-overlay">
+        <svg id="route-map" viewBox="0 0 800 220">
+          <!-- 바다 배경 -->
+          <rect x="0" y="0" width="800" height="220" rx="8" fill="rgba(10,60,100,0.5)"/>
+          <!-- 방향 라벨 -->
+          <text x="60" y="30" fill="#e74c3c" font-size="14" font-weight="bold">← 동쪽</text>
+          <text x="680" y="30" fill="#2ecc71" font-size="14" font-weight="bold">서쪽 →</text>
+          <!-- 항로 -->
+          <path id="route-path" d="M 100 120 L 700 120" fill="none" stroke="rgba(255,215,0,0.3)" stroke-width="4" stroke-dasharray="10 6"/>
+          <path id="route-progress" d="M 100 120 L 700 120" fill="none" stroke="#f1c40f" stroke-width="4" stroke-linecap="round"/>
+          <!-- 출발/도착 -->
+          <circle cx="100" cy="120" r="10" fill="#e74c3c"/>
+          <text x="100" y="155" fill="#fff" font-size="13" text-anchor="middle">🇪🇸 스페인</text>
+          <circle cx="700" cy="120" r="10" fill="#2ecc71" class="america-dot"/>
+          <text x="700" y="155" fill="#fff" font-size="13" text-anchor="middle">🌎 아메리카</text>
+          <!-- 지도 위 배 -->
+          <g id="map-ship" transform="translate(100, 120)">
+            <polygon points="0,-12 8,8 -8,8" fill="#5d4037"/>
+            <rect x="-1" y="-18" width="2" height="10" fill="#3e2723"/>
+            <polygon points="2,-18 2,-8 14,-10" fill="#faf3e0"/>
+          </g>
+          <!-- 항해 진행 마커 -->
+          <g id="milestones">
+            <circle cx="250" cy="120" r="4" fill="rgba(255,255,255,0.3)"/>
+            <text x="250" y="100" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle">10일</text>
+            <circle cx="400" cy="120" r="4" fill="rgba(255,255,255,0.3)"/>
+            <text x="400" y="100" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle">20일</text>
+            <circle cx="550" cy="120" r="4" fill="rgba(255,255,255,0.3)"/>
+            <text x="550" y="100" fill="rgba(255,255,255,0.5)" font-size="10" text-anchor="middle">30일</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 바다 (스크롤 배경) -->
+      <div class="ocean voyage-ocean">
+        <div class="ocean-scroll">
+          <div class="wave w1"></div>
+          <div class="wave w2"></div>
+          <div class="wave w3"></div>
+          <div class="wave w4"></div>
+        </div>
+      </div>
+
+      <!-- 배 + 항적 -->
+      <div class="ship sailing" id="ship-voyage">
+        <div class="ship-wake" id="ship-wake"></div>
+        <div class="ship-hull"></div>
+        <div class="ship-deck"></div>
+        <div class="mast m1"><div class="sail sail-full"></div></div>
+        <div class="mast m2"><div class="sail sail-small sail-full"></div></div>
+        <div class="flag">☠</div>
+        <div class="ship-direction-tag">서쪽 →</div>
+      </div>
+
+      <!-- 나침반 -->
+      <div class="compass-rose">
+        <span class="c-label c-n">북</span>
+        <span class="c-label c-s">남</span>
+        <span class="c-label c-e">동</span>
+        <span class="c-label c-w active">서 ←</span>
+        <div class="compass-center"></div>
+      </div>
+
+      <div class="days-counter">
+        <span id="days">0</span>일째 · 서쪽으로 항해 중...
+      </div>
+
+      <div class="narration" id="narration-2">
+        <p class="narration-text">콜럼버스는 <strong>서쪽</strong>으로 항해했습니다. (동쪽 India가 아니에요!)</p>
+        <p class="narration-text">배가 서쪽 바다를 건너 35일간 항해합니다...</p>
+      </div>
+    </section>
+
+    <!-- 장면 3: 아메리카 발견 -->
+    <section id="scene-discovery" class="screen">
+      <div class="sky sunrise"></div>
+      <div class="ocean discovery-ocean"></div>
+
+      <!-- 아메리카 대륙 -->
+      <div class="america" id="america-land">
+        <div class="mountain mtn1"></div>
+        <div class="mountain mtn2"></div>
+        <div class="mountain mtn3"></div>
+        <div class="beach"></div>
+        <div class="palm p1"><div class="trunk"></div><div class="leaves"></div></div>
+        <div class="palm p2"><div class="trunk"></div><div class="leaves"></div></div>
+        <div class="palm p3"><div class="trunk"></div><div class="leaves"></div></div>
+      </div>
+
+      <div class="ship discovery-ship moving-to-land" id="ship-discovery">
+        <div class="ship-wake active"></div>
+        <div class="ship-hull"></div>
+        <div class="ship-deck"></div>
+        <div class="mast m1"><div class="sail sail-full"></div></div>
+        <div class="mast m2"><div class="sail sail-small sail-full"></div></div>
+        <div class="flag">☠</div>
+      </div>
+
+      <!-- 콜럼버스 (배 위) -->
+      <div class="columbus-on-ship" id="columbus-ship">
+        <div class="columbus-body small">
+          <div class="columbus-head">
+            <div class="columbus-hat"></div>
+            <div class="columbus-face"></div>
+          </div>
+          <div class="columbus-coat"></div>
+        </div>
+        <div class="telescope"></div>
+      </div>
+
+      <div class="golden-glow" id="golden-glow"></div>
+
+      <div class="narration" id="narration-3">
+        <p class="narration-text highlight">1492년 10월 12일 — "땅이다!"</p>
+        <p class="narration-text">콜럼버스는 카리브 해의 섬, 과나하니에 상륙했습니다.</p>
+        <p class="narration-text">서쪽으로 항해한 끝에, 드디어 새로운 땅을 발견했습니다!</p>
+      </div>
+    </section>
+
+    <!-- 엔딩 -->
+    <section id="scene-ending" class="screen">
+      <div class="ending-bg"></div>
+      <div class="ending-content">
+        <h2>신항로의 발견</h2>
+        <p>콜럼버스의 항해는 유럽과 아메리카를 연결하는<br>새로운 시대를 열었습니다.</p>
+        <p class="ending-date">1492 — The Age of Discovery</p>
+        <button id="replay-btn" class="btn-start">다시 보기 ↺</button>
+      </div>
+    </section>
+
+    <!-- 진행 바 -->
+    <div id="progress-bar">
+      <div id="progress-fill"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
